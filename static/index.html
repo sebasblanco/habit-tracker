@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Goals</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Daily Goals</h1>
+      <p class="subtitle">Check off what you did today. The percentage is days checked out of days it's been on the list.</p>
+    </header>
+
+    <form id="add-form" class="add-form">
+      <input id="add-input" type="text" placeholder="Add a daily goal (e.g. Workout)" autocomplete="off" required />
+      <button type="submit">Add</button>
+    </form>
+
+    <div id="empty-state" class="empty-state" hidden>
+      No goals yet — add one above to start tracking.
+    </div>
+
+    <ul id="item-list" class="item-list"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

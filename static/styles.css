@@ -1,0 +1,261 @@
+/* ---------------------------------------------------------------------
+   Daily Goals — design tokens
+   Light is the base; dark overrides under both the OS media query and an
+   explicit [data-theme="dark"] toggle (none wired yet, tokens future-proof it).
+   Sequential hue (heatmap cells) = dataviz skill default blue ramp.
+--------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --surface-0:      #f6f5f2;   /* page background */
+  --surface-1:      #fcfcfb;   /* card surface */
+  --surface-2:      #eeece6;   /* input / hover surface */
+  --border:         #ddd9d0;
+  --text-primary:   #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted:     #85837c;
+
+  --accent:      #2a78d6; /* sequential blue, step 450 */
+  --accent-soft: #cde2fb; /* sequential blue, step 100 */
+  --cell-empty:  #e1e0d9; /* gridline-hairline gray */
+
+  --good: #0ca30c;
+  --bad:  #d03b3b;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-0:      #121210;
+    --surface-1:      #1a1a19;
+    --surface-2:      #232220;
+    --border:         #343330;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #8b897f;
+
+    --accent:      #3987e5;
+    --accent-soft: #184f95;
+    --cell-empty:  #2c2c2a;
+
+    --good: #1bc21b;
+    --bad:  #e66767;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0:      #121210;
+  --surface-1:      #1a1a19;
+  --surface-2:      #232220;
+  --border:         #343330;
+  --text-primary:   #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted:     #8b897f;
+
+  --accent:      #3987e5;
+  --accent-soft: #184f95;
+  --cell-empty:  #2c2c2a;
+
+  --good: #1bc21b;
+  --bad:  #e66767;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.add-form input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  min-width: 0;
+}
+.add-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.add-form button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.add-form button:hover { opacity: 0.9; }
+
+.empty-state {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+}
+
+.item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.item-name-block { min-width: 0; }
+.item-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 2px;
+  word-break: break-word;
+}
+.item-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.item-stat .value {
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1;
+}
+.item-stat .unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.toggle-btn.done {
+  background: var(--accent);
+  color: #ffffff;
+}
+.toggle-btn:hover { opacity: 0.9; }
+
+.delete-btn {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.delete-btn:hover {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.heatmap-wrap {
+  overflow-x: auto;
+}
+.heatmap {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 11px);
+  grid-template-columns: repeat(12, 11px);
+  gap: 3px;
+  width: max-content;
+}
+.heatmap .cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--cell-empty);
+}
+.heatmap .cell.checked {
+  background: var(--accent);
+}
+.heatmap .cell.future {
+  background: transparent;
+}
+.heatmap-caption {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+@media (max-width: 420px) {
+  .add-form { flex-direction: column; }
+  .item-top { flex-wrap: wrap; }
+}
