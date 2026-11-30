@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in — Daily Goals</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <h1>Daily Goals</h1>
+    <form method="post" class="auth-form">
+      {% if error %}<p class="auth-error">{{ error }}</p>{% endif %}
+      <label class="field"><span>Email</span><input type="email" name="email" required autofocus /></label>
+      <label class="field"><span>Password</span><input type="password" name="password" required /></label>
+      <button type="submit" class="auth-submit">Log in</button>
+    </form>
+    <p class="auth-switch">No account yet? <a href="/signup">Sign up</a></p>
+  </main>
+</body>
+</html>

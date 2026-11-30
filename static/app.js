@@ -114,4 +114,10 @@ form.addEventListener("submit", async (e) => {
   render(await res.json());
 });
 
+fetch("/api/me")
+  .then((r) => r.json())
+  .then((me) => {
+    document.getElementById("user-email").textContent = me.email;
+  });
+
 loadItems();

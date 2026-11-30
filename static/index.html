@@ -9,7 +9,13 @@
 <body>
   <main class="page">
     <header class="page-header">
-      <h1>Daily Goals</h1>
+      <div class="header-top">
+        <h1>Daily Goals</h1>
+        <form method="post" action="/logout" class="logout-form">
+          <span id="user-email" class="user-email"></span>
+          <button type="submit" class="logout-btn">Log out</button>
+        </form>
+      </div>
       <p class="subtitle">Check off what you did today. The percentage is days checked out of days it's been on the list.</p>
     </header>
 
