@@ -269,7 +269,7 @@ def toggle_today(user_id, item_id):
             )
 
 
-def item_history(user_id, item_id, days=84):
+def item_history(user_id, item_id, days=364):
     """Returns the set of ISO date strings checked within the last `days` days."""
     with get_conn() as conn:
         cur = conn.cursor()

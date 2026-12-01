@@ -26,10 +26,25 @@ async function loadItems() {
   render(items);
 }
 
-function buildHeatmap(createdDate, checkedSet) {
-  const WINDOW = 84; // 12 weeks x 7 days — column count must match styles.css .heatmap grid-template-columns
+// The heatmap's width adapts to each item's own age — a brand-new item
+// shows a small strip instead of a mostly-blank year, and a long-running
+// one grows up to a one-year cap — so cards never carry a big empty run.
+const HEATMAP_MAX_DAYS = 364;
+const HEATMAP_MIN_DAYS = 7;
+
+function heatmapSpan(daysOnList) {
+  return Math.min(HEATMAP_MAX_DAYS, Math.max(HEATMAP_MIN_DAYS, daysOnList));
+}
+
+function heatmapCaption(days) {
+  if (days <= 7) return "This week";
+  if (days < 60) return `Last ${Math.round(days / 7)} weeks`;
+  return `Last ${Math.round(days / 30)} months`;
+}
+
+function buildHeatmap(createdDate, checkedSet, span) {
   const cells = [];
-  for (let i = WINDOW - 1; i >= 0; i--) {
+  for (let i = span - 1; i >= 0; i--) {
     const d = isoDaysAgo(i);
     let cls = "cell";
     if (d < createdDate) {
@@ -68,18 +83,22 @@ async function render(items) {
       </div>
       <div class="heatmap-wrap">
         <div class="heatmap" data-heatmap="${item.id}"></div>
-        <p class="heatmap-caption">Last 12 weeks</p>
+        <p class="heatmap-caption"></p>
       </div>
     `;
     li.querySelector(".item-name").textContent = item.name;
     listEl.appendChild(li);
+
+    const span = heatmapSpan(item.days_on_list);
+    li.querySelector(".heatmap-caption").textContent = heatmapCaption(span);
 
     fetch(`/api/items/${item.id}/history`)
       .then((r) => r.json())
       .then((dates) => {
         const set = new Set(dates);
         const target = li.querySelector(`[data-heatmap="${item.id}"]`);
-        target.innerHTML = buildHeatmap(item.created_date, set);
+        target.style.gridTemplateColumns = `repeat(${Math.ceil(span / 7)}, 10px)`;
+        target.innerHTML = buildHeatmap(item.created_date, set, span);
       });
   }
 
