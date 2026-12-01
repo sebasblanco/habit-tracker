@@ -12,6 +12,8 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-insecure-key-change-in-p
 # Stay logged in across visits instead of the session cookie expiring when
 # the browser closes — combined with `session.permanent = True` on login.
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=365)
+app.config["SESSION_COOKIE_SECURE"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 db.init_db()
 
 
