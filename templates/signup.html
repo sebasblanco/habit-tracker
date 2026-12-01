@@ -11,8 +11,8 @@
     <h1>Daily Goals</h1>
     <form method="post" class="auth-form">
       {% if error %}<p class="auth-error">{{ error }}</p>{% endif %}
-      <label class="field"><span>Email</span><input type="email" name="email" required autofocus /></label>
-      <label class="field"><span>Password</span><input type="password" name="password" required minlength="8" /></label>
+      <label class="field"><span>Username</span><input type="text" name="username" required autofocus autocapitalize="none" autocomplete="username" minlength="3" /></label>
+      <label class="field"><span>Password</span><input type="password" name="password" required minlength="8" autocomplete="new-password" /></label>
       <button type="submit" class="auth-submit">Create account</button>
     </form>
     <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
